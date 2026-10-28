@@ -21,8 +21,7 @@
     "postcss": "*",
     "postcss-cli": "*",
     "postcss-scss": "*",
-    "rolldown": "*",
-    "tablesorter": "*"
+    "rolldown": "*"
   },
   "devDependencies": {
     "oxfmt": "*",

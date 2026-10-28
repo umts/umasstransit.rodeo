@@ -6,21 +6,6 @@
   a {
     text-decoration: none;
   }
-
-  .table thead th {
-    vertical-align: middle;
-
-    .header-label {
-      width: calc(100% - 1.5em);
-      display: inline-block;
-    }
-
-    .header-icon {
-      width: 1.5em;
-      display: inline-block;
-      text-align: right;
-    }
-  }
 }
 
 td.last-updated {
