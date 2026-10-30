@@ -6,7 +6,6 @@ export default function updateScoreboardCell(cell, score, content = null) {
   cell.dataset.score = score;
 
   scoreboard.dispatchEvent(new Event("recalculate"));
-  scoreboard.dispatchEvent(new Event("update", [true]));
 
   cell.classList.add("last-updated");
   setTimeout(() => {
