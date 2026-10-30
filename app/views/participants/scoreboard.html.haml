@@ -18,7 +18,7 @@
       :ruby
         table_classes = %w[scoreboard table table-bordered table-striped table-sm text-center]
         table_data = { can_edit_scores: @can_edit_scores.to_s,
-                       sortList: sort_list(@sort_order),
+                       order: sort_list(@sort_order),
                        scoreboard_target: :table }
         row_locals = { maneuvers: @maneuvers,
                        maneuver_participants: @maneuver_participants,
@@ -26,7 +26,7 @@
       %table{ class: table_classes, data: table_data }
         %thead
           %tr
-            %th{ data: { sortInitialOrder: 'asc' } } Participant
+            %th Participant
             - @maneuvers.each do |maneuver|
               %th= maneuver.name
             %th Onboard Judging

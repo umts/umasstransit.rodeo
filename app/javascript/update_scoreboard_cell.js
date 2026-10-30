@@ -2,7 +2,7 @@ export default function updateScoreboardCell(cell, score, content = null) {
   const scoreboard = document.querySelector("table.scoreboard");
 
   cell.replaceChildren(content || String(score));
-  cell.dataset.text = score;
+  cell.dataset.order = score;
   cell.dataset.score = score;
 
   scoreboard.dispatchEvent(new Event("recalculate"));
