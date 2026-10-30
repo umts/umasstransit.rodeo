@@ -26,14 +26,14 @@
       %table{ class: table_classes, data: table_data }
         %thead
           %tr
-            %th Participant
+            %th.participant Participant
             - @maneuvers.each do |maneuver|
-              %th= maneuver.name
-            %th Onboard Judging
-            %th Maneuvers total
-            %th Circle Check
-            %th Quiz
-            %th Total score
+              %th.maneuver-participant= maneuver.name
+            %th.onboard-judging Onboard Judging
+            %th.maneuver-score Maneuvers total
+            %th.circle-check-score Circle Check
+            %th.quiz-score Quiz
+            %th.total-score Total score
         %tbody
           = render partial: 'scoreboard_participant', collection: @participants, locals: row_locals
       %table#template.d-none

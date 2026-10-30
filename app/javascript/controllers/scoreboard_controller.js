@@ -9,6 +9,16 @@ export default class extends Controller {
   connect() {
     this.dataTable = new DataTable(this.tableTarget, {
       autoWidth: false,
+      columnDefs: [
+        {
+          targets: ".participant",
+          orderSequence: ["asc", "desc", ""],
+        },
+        {
+          targets: "_all",
+          orderSequence: ["desc", "asc", ""],
+        },
+      ],
       info: false,
       paging: false,
       layout: {
