@@ -4,10 +4,14 @@
       %th Number
       %th
   %tbody
-    = form_for Bus.new do |f|
-      %tr
-        %td= f.text_field :number, placeholder: 'Bus number', class: 'form-control'
-        %td.text-end= f.submit 'Add', class: 'btn btn-primary'
+    %tr
+      - new_bus = Bus.new
+      %td
+        = fields model: new_bus do |f|
+          = f.text_field :number, form: 'new_bus', placeholder: 'Bus number', class: 'form-control'
+      %td
+        = form_with model: new_bus, html: { id: 'new_bus' } do |f|
+          .text-end= f.submit 'Add', class: 'btn btn-primary'
     - @buses.each do |bus|
       %tr
         %td= bus.number
