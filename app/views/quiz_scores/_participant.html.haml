@@ -1,0 +1,18 @@
+- score = participant.quiz_score || participant.build_quiz_score
+- form_id = dom_id(participant, :quiz_score)
+
+%tr
+  = fields score, namespace: participant.id do |f|
+    %th.fw-normal{ scope: :row, id: "#{form_id}_name" }= participant.display_information(:name, :number)
+    %td= f.number_field :points_achieved,
+                        form: form_id, min: 0, step: 0.1, placeholder: 'Enter a score...',
+                        class: 'form-control', aria: { labelledby: "#{form_id}_name points-achieved" }
+    %td
+      - value = score.total_points || QuizScore::TOTAL_POINTS_DEFAULT.to_f
+      = f.number_field :total_points,
+                       form: form_id, min: 0, step: 0.1, value:,
+                       class: 'form-control', aria: { labelledby: "#{form_id}_name total-points" }
+  %td
+    = form_with model: score, namespace: participant.id, html: { id: form_id } do |f|
+      = f.hidden_field :participant_id
+      = f.submit 'Save score', class: 'btn btn-primary'

@@ -3,11 +3,11 @@
 require 'rails_helper'
 
 RSpec.describe 'updating a quiz score' do
-  let(:field) { 'quiz_score_points_achieved' }
+  let!(:score) { create(:quiz_score, points_achieved: 50, total_points: 100) }
+  let(:field) { "#{score.participant_id}_quiz_score_points_achieved" }
   let(:role) { :admin }
 
   before do
-    create(:quiz_score, points_achieved: 50, total_points: 100)
     when_current_user_is role
     visit quiz_scores_path
   end
@@ -65,7 +65,7 @@ RSpec.describe 'updating a quiz score' do
 
   context 'when quiz score is above the maximum' do
     let!(:max_score) do
-      input = find_field 'quiz_score_total_points'
+      input = find_field "#{score.participant_id}_quiz_score_total_points"
       input.value.to_i
     end
     let!(:bad_score) { (max_score + 1).to_s }
