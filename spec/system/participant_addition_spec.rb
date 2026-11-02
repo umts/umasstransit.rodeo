@@ -65,12 +65,12 @@ RSpec.describe 'adding a participant' do
     end
 
     it 'does not add a participant' do
-      fill_in 'Name', with: 'Foo Bar'
+      fill_in 'participant_name', with: 'Foo Bar'
       expect { click_on 'Add' }.not_to change(Participant, :count)
     end
 
     it 'informs you of failure' do
-      fill_in 'Name', with: 'Foo Bar'
+      fill_in 'participant_name', with: 'Foo Bar'
       click_on 'Add'
       expect(page).to have_text 'Name has already been taken'
     end

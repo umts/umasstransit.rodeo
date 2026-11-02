@@ -31,9 +31,10 @@
             %th Quiz
             %th Total score
         %tbody
-          = render @participants, **row_locals
+          = render partial: 'scoreboard_participant', collection: @participants, locals: row_locals
       %table#template.d-none
         %tbody
-          = render partial: 'participant', locals: row_locals.merge(participant: NullParticipant.new)
+          = render partial: 'scoreboard_participant',
+                   locals: row_locals.merge(scoreboard_participant: NullParticipant.new)
 - else
   %h2 No participants yet
