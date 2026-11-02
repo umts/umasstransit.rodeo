@@ -4,34 +4,11 @@
       %thead.table-dark
         %tr
           %th Participant
-          %th Defects found
-          %th Total defects
+          %th#defects-found Defects found
+          %th#total-defects Total defects
           %th
       %tbody
-        - if @unscored.present?
-          - @unscored.each do |participant|
-            = form_for CircleCheckScore.new(participant: participant) do |f|
-              %tr
-                %td
-                  = participant.display_information(:name, :number)
-                  = f.hidden_field :participant_id, value: participant.id
-                %td= f.number_field :defects_found, placeholder: 'Enter a score...', class: 'form-control'
-                %td
-                  = f.number_field :total_defects,
-                                   value: CircleCheckScore::TOTAL_DEFECTS_DEFAULT,
-                                   class: 'form-control'
-                %td= f.submit 'Save score', class: 'btn btn-primary'
-        - if @scored.present?
-          - @scored.each do |participant|
-            = form_for participant.circle_check_score do |f|
-              %tr
-                %td
-                  = participant.display_information(:name, :number)
-                  = f.hidden_field :participant_id, value: participant.id
-                %td= f.number_field :defects_found, placeholder: 'Enter a score...', class: 'form-control'
-                %td
-                  - value = participant.circle_check_score.total_defects || CircleCheckScore::TOTAL_DEFECTS_DEFAULT
-                  = f.number_field :total_defects, value:, class: 'form-control'
-                %td= f.submit 'Save score', class: 'btn btn-primary'
+        = render partial: 'participant', collection: @unscored
+        = render partial: 'participant', collection: @scored
 - else
   No participants have been created yet.

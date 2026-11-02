@@ -3,9 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe 'adding a circle check score' do
-  before do
-    create(:participant)
-  end
+  let!(:participant) { create(:participant) }
 
   context 'with admin privilege' do
     before do
@@ -14,14 +12,14 @@ RSpec.describe 'adding a circle check score' do
     end
 
     it 'adds circle check score' do
-      fill_in 'circle_check_score_defects_found', with: '4'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '4'
       click_on 'Save score'
-      input = find_field :circle_check_score_defects_found
+      input = find_field "#{participant.id}_circle_check_score_defects_found"
       expect(input.value).to eql '4'
     end
 
     it 'informs you of success' do
-      fill_in 'circle_check_score_defects_found', with: '4'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '4'
       click_on 'Save score'
       expect(page).to have_text 'Circle check score has been saved'
     end
@@ -34,14 +32,14 @@ RSpec.describe 'adding a circle check score' do
     end
 
     it 'adds circle check score' do
-      fill_in 'circle_check_score_defects_found', with: '4'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '4'
       click_on 'Save score'
-      input = find_field :circle_check_score_defects_found
+      input = find_field "#{participant.id}_circle_check_score_defects_found"
       expect(input.value).to eql '4'
     end
 
     it 'informs you of success' do
-      fill_in 'circle_check_score_defects_found', with: '4'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '4'
       click_on 'Save score'
       expect(page).to have_text 'Circle check score has been saved'
     end
@@ -54,7 +52,7 @@ RSpec.describe 'adding a circle check score' do
     end
 
     it 'does not add a circle check score' do
-      fill_in 'circle_check_score_defects_found', with: '4'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '4'
       click_on 'Save score'
       expect(page).to have_text 'You are not authorized to take that action'
     end
@@ -73,7 +71,7 @@ RSpec.describe 'adding a circle check score' do
     before do
       when_current_user_is :admin
       visit circle_check_scores_path
-      fill_in 'circle_check_score_defects_found', with: '-420'
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '-420'
     end
 
     it 'does not accept negative number' do
@@ -87,8 +85,8 @@ RSpec.describe 'adding a circle check score' do
     before do
       when_current_user_is :admin
       visit circle_check_scores_path
-      fill_in 'circle_check_score_defects_found', with: 5
-      fill_in 'circle_check_score_total_defects', with: 4
+      fill_in "#{participant.id}_circle_check_score_defects_found", with: '5'
+      fill_in "#{participant.id}_circle_check_score_total_defects", with: '4'
     end
 
     it 'does not accept positive number greater than total points' do

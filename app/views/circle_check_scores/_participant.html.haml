@@ -1,0 +1,18 @@
+- score = participant.circle_check_score || participant.build_circle_check_score
+- form_id = dom_id(participant, :circle_check_score)
+
+%tr
+  = fields score, namespace: participant.id do |f|
+    %th.fw-normal{ scope: :row, id: "#{form_id}_name" }= participant.display_information(:name, :number)
+    %td= f.number_field :defects_found,
+                        form: form_id, min: 0, placeholder: 'Enter a score...',
+                        class: 'form-control', aria: { labelledby: "#{form_id}_name defects-found" }
+    %td
+      - value = score.total_defects || CircleCheckScore::TOTAL_DEFECTS_DEFAULT
+      = f.number_field :total_defects,
+                       form: form_id, min: 0, value:,
+                       class: 'form-control', aria: { labelledby: "#{form_id}_name total-defects" }
+  %td
+    = form_with model: score, namespace: participant.id, html: { id: form_id } do |f|
+      = f.hidden_field :participant_id
+      = f.submit 'Save score', class: 'btn btn-primary'
