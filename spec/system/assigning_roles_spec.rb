@@ -10,14 +10,14 @@ RSpec.describe 'assigning roles' do
     end
 
     it 'assigns one role to user' do
-      check 'user_master_of_ceremonies'
+      check 'user[master_of_ceremonies]'
       click_on 'Save'
       expect(page).to have_text 'User has been updated'
     end
 
     it 'assigns multiple roles to user' do
-      check 'user_master_of_ceremonies'
-      check 'user_circle_check_scorer'
+      check 'user[master_of_ceremonies]'
+      check 'user[circle_check_scorer]'
       click_on 'Save'
       expect(page).to have_text 'User has been updated'
     end
