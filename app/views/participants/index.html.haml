@@ -6,4 +6,15 @@
   = render 'shared/title', title: 'Participants'
   .uniqueness-warning.alert.alert-warning
     Please choose a unique participant number.
-  = render 'table', participants: @participants, buses: @buses
+  .table-responsive
+    %table.participants.table
+      %thead.table-dark
+        %tr
+          %th#participant-name Name
+          %th#participant-number Number
+          %th#participant-bus Bus
+          %th
+          %th
+      %tbody
+        = render partial: 'participant', locals: { participant: Participant.new, buses: @buses }
+        = render @participants, buses: @buses

@@ -1,0 +1,13 @@
+- form_id = dom_id(user)
+%tr
+  = fields user, namespace: user.id do |f|
+    %th#user-name.text-start.fw-normal{ scope: :row }= user.name
+    %td= f.check_box :admin, form: form_id, aria: { labelledby: 'user-name user-admin' }
+    %td= f.check_box :master_of_ceremonies, form: form_id, aria: { labelledby: 'user-name user-moc' }
+    %td= f.check_box :judge, form: form_id, aria: { labelledby: 'user-name user-judge' }
+    %td= f.check_box :quiz_scorer, form: form_id, aria: { labelledby: 'user-name user-quiz' }
+    %td= f.check_box :circle_check_scorer, form: form_id, aria: { labelledby: 'user-name user-cc' }
+  %td
+    = form_with url: admin_user_path(user), method: :put, namespace: user.id, html: { id: form_id } do |f|
+      = f.submit 'Save', class: 'btn btn-primary'
+  %td= button_to 'Remove', admin_user_path(user), method: :delete, class: 'btn btn-danger'

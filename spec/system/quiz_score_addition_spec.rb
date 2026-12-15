@@ -12,7 +12,7 @@ RSpec.describe 'adding a quiz score' do
   end
 
   it 'shows user name' do
-    fill_in 'quiz_score_points_achieved', with: '2'
+    fill_in "#{participant.id}_quiz_score_points_achieved", with: '2'
     click_on 'Save score'
     expect(page).to have_text participant.name.to_s
   end
@@ -21,20 +21,20 @@ RSpec.describe 'adding a quiz score' do
     let(:role) { :judge }
 
     it 'does not add the quiz score' do
-      fill_in 'quiz_score_points_achieved', with: '70'
+      fill_in "#{participant.id}_quiz_score_points_achieved", with: '70'
       click_on 'Save score'
       expect(participant.quiz_score).to be_blank
     end
 
     it 'informs you of failure' do
-      fill_in 'quiz_score_points_achieved', with: '70'
+      fill_in "#{participant.id}_quiz_score_points_achieved", with: '70'
       click_on 'Save score'
       expect(page).to have_text 'You are not authorized to take that action'
     end
   end
 
   context 'with quiz scorer privilege' do
-    let(:field) { 'quiz_score_points_achieved' }
+    let(:field) { "#{participant.id}_quiz_score_points_achieved" }
     let(:role) { :quiz_scorer }
 
     it 'adds the quiz score' do
@@ -51,7 +51,7 @@ RSpec.describe 'adding a quiz score' do
   end
 
   context 'with admin privilege' do
-    let(:field) { 'quiz_score_points_achieved' }
+    let(:field) { "#{participant.id}_quiz_score_points_achieved" }
 
     it 'adds the quiz score' do
       fill_in field, with: '50'
@@ -80,7 +80,7 @@ RSpec.describe 'adding a quiz score' do
 
   context 'when score is negative' do
     before do
-      fill_in 'quiz_score_points_achieved', with: '-14'
+      fill_in "#{participant.id}_quiz_score_points_achieved", with: '-14'
     end
 
     it 'does not accept the score' do
@@ -92,13 +92,13 @@ RSpec.describe 'adding a quiz score' do
 
   context 'when score is above the maximum' do
     let!(:max_score) do
-      input = find_field 'quiz_score_total_points'
+      input = find_field "#{participant.id}_quiz_score_total_points"
       input.value.to_i
     end
     let!(:bad_score) { (max_score + 1).to_s }
 
     before do
-      fill_in 'quiz_score_points_achieved', with: bad_score
+      fill_in "#{participant.id}_quiz_score_points_achieved", with: bad_score
     end
 
     it 'does not accept positive number greater than total points' do
