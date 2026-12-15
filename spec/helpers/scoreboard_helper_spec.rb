@@ -6,8 +6,6 @@ RSpec.describe ScoreboardHelper do
   describe '.sort_list' do
     before { create(:maneuver) }
 
-    let(:asc) { 0 }
-    let(:desc) { 1 }
     let(:man_count) do
       Maneuver.count + %i[onboard_judging man_subtotal].count
     end
@@ -18,15 +16,15 @@ RSpec.describe ScoreboardHelper do
     end
 
     it 'sorts by total score, descending' do
-      expect(helper.sort_list(:total_score)).to eq([[score_count, desc]])
+      expect(helper.sort_list(:total_score)).to eq([[score_count, 'desc']])
     end
 
     it 'sorts by maneuver score, descending' do
-      expect(helper.sort_list(:maneuver_score)).to eq([[man_count, desc]])
+      expect(helper.sort_list(:maneuver_score)).to eq([[man_count, 'desc']])
     end
 
     it 'sorts by participant score, ascending' do
-      expect(helper.sort_list(:participant_number)).to eq([[0, asc]])
+      expect(helper.sort_list(:participant_number)).to eq([[0, 'asc']])
     end
   end
 
@@ -38,12 +36,12 @@ RSpec.describe ScoreboardHelper do
     end
 
     it 'has a text and score' do
-      expect(call.keys).to contain_exactly(:text, :score)
+      expect(call.keys).to contain_exactly(:order, :score)
     end
 
     context 'without a record' do
       it 'has a very negative text' do
-        expect(call.fetch(:text)).to be < -1000
+        expect(call.fetch(:order)).to be < -1000
       end
 
       it 'has a zero score' do
@@ -56,7 +54,7 @@ RSpec.describe ScoreboardHelper do
       let(:call) { helper.score_data(record) }
 
       it 'has a text of the score of the record' do
-        expect(call.fetch(:text)).to be 42
+        expect(call.fetch(:order)).to be 42
       end
 
       it 'has a score of the score of the record' do

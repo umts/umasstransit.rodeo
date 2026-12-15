@@ -6,6 +6,7 @@
 @use "@fortawesome/fontawesome-free/scss/solid" as fas;
 @use "@fortawesome/fontawesome-free/scss/regular" as far;
 @import "bootstrap/scss/bootstrap";
+@import "datatables.net-bs5/css/dataTables.bootstrap5";
 @import "navbar";
 @import "participants";
 @import "scoreboard";

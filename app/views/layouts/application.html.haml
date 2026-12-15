@@ -15,8 +15,8 @@
         body {
           background-color: #{Rails.configuration.roadeo.background};
         }
-    = javascript_include_tag 'application', type: :module, defer: true
     = javascript_include_tag 'application_legacy', defer: true
+    = javascript_include_tag 'application', type: :module, defer: true
     = csrf_meta_tags
     = action_cable_meta_tag unless @archiving
   %body

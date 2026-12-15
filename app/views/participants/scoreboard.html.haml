@@ -1,5 +1,5 @@
 - if @participants_exist
-  .scoreboard
+  .scoreboard.mb-3
     .d-flex.align-items-center
       %button.btn.btn-primary.fullscreen.me-2
         %i.fa-solid.fa-expand
@@ -14,22 +14,26 @@
               %i.fa-solid.fa-lock
       - elsif Settings.scores_locked? && !@archiving
         Scores are locked!
-    .scoreboard-content
-      - table_classes = %w[mb-0 scoreboard table table-bordered table-striped table-sm text-center]
-      - row_locals = { maneuvers: @maneuvers,
+    .scoreboard-content.table-responsive{ data: { controller: :scoreboard } }
+      :ruby
+        table_classes = %w[scoreboard table table-bordered table-striped table-sm text-center]
+        table_data = { can_edit_scores: @can_edit_scores.to_s,
+                       order: sort_list(@sort_order),
+                       scoreboard_target: :table }
+        row_locals = { maneuvers: @maneuvers,
                        maneuver_participants: @maneuver_participants,
                        can_edit_scores: @can_edit_scores }
-      %table{ class: table_classes, data: { can_edit_scores: @can_edit_scores.to_s, sortList: sort_list(@sort_order) } }
+      %table{ class: table_classes, data: table_data }
         %thead
           %tr
-            %th{ data: { sortInitialOrder: 'asc' } } Participant
+            %th.participant Participant
             - @maneuvers.each do |maneuver|
-              %th= maneuver.name
-            %th Onboard Judging
-            %th Maneuvers total
-            %th Circle Check
-            %th Quiz
-            %th Total score
+              %th.maneuver-participant= maneuver.name
+            %th.onboard-judging Onboard Judging
+            %th.maneuver-score Maneuvers total
+            %th.circle-check-score Circle Check
+            %th.quiz-score Quiz
+            %th.total-score Total score
         %tbody
           = render partial: 'scoreboard_participant', collection: @participants, locals: row_locals
       %table#template.d-none

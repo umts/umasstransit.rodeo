@@ -16,7 +16,7 @@ function addParticipant(scoreboard, participant) {
 
   const participantCell = row.querySelector("td.participant");
   participantCell.textContent = participant.display_name;
-  participantCell.dataset.text = participant.number;
+  participantCell.dataset.order = participant.number;
 
   const scoreLinks = row.querySelectorAll(".maneuver-participant a, .onboard-judging a");
   for (const link of scoreLinks) updateParticipantLink(link, participant.number);
@@ -29,7 +29,7 @@ function updateParticipant(scoreboard, participant) {
     "td.participant",
   );
   participantCell.textContent = participant.display_name;
-  participantCell.dataset.text = participant.number;
+  participantCell.dataset.order = participant.number;
 }
 
 function removeParticipant(scoreboard, participant) {
