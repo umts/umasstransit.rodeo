@@ -1,25 +1,6 @@
 .scoreboard-content {
-  margin-top: 10px;
-  max-height: calc(100vh - 230px);
-  overflow: scroll;
-
   a {
     text-decoration: none;
-  }
-
-  .table thead th {
-    vertical-align: middle;
-
-    .header-label {
-      width: calc(100% - 1.5em);
-      display: inline-block;
-    }
-
-    .header-icon {
-      width: 1.5em;
-      display: inline-block;
-      text-align: right;
-    }
   }
 }
 

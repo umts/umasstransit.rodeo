@@ -4,5 +4,8 @@
 
 import { application } from "./application"
 
+import ScoreboardController from "./scoreboard_controller"
+application.register("scoreboard", ScoreboardController)
+
 import UnsavedChangesController from "./unsaved_changes_controller"
 application.register("unsaved-changes", UnsavedChangesController)

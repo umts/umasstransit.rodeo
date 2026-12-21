@@ -1,6 +1,6 @@
 - participant = scoreboard_participant
 %tr{ data: { participant_id: participant.id } }
-  %td.participant{ data: { text: participant.number } }
+  %td.participant{ data: { order: participant.number } }
     - if participant.show_name?
       = participant.display_information(:name, :number)
     - else
@@ -21,7 +21,7 @@
                  new: new_onboard_judging_path(participant: participant.number),
                  edit: onboard_judging
 
-  %td.maneuver-score{ data: { math: 'row-maneuversum', math_mask: '#0' } }= participant.maneuver_score
+  %td.maneuver-score= participant.maneuver_score
 
   - cc = participant.circle_check_score
   %td.circle-check-score{ data: { circle_check_score_id: cc.try(:id) }.merge(score_data(cc)) }
@@ -35,4 +35,4 @@
                  allowed: can_edit_scores,
                  new: quiz_scores_path
 
-  %td.total-score{ data: { math: 'row-subtotalsum' } }= participant.total_score
+  %td.total-score= participant.total_score
